@@ -108,3 +108,5 @@ cat data/metadata.tsv | sed 's/Brazil /Brazil/g' | sed 's/Argentina /Argentina/g
 ```
 auspice.js view --datasetDir auspice/
 ```
+Los resultados pueden verse localmente o en esta web
+https://nextstrain.org/community/quipupe/South_America_NextStrain
