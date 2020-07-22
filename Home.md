@@ -78,7 +78,8 @@ augur align   --sequences results/filtered.fasta   --reference-sequence config/c
 augur tree   --alignment results/aligned.fasta   --output results/tree_raw.nwk   --nthreads 8 
 ```
 ### Calibrar el árbol
-```augur refine   --tree results/tree_raw.nwk   --alignment results/aligned.fasta   --metadata data/metadata.tsv   --output-tree results/tree.nwk   --output-node-data results/branch_lengths.json   --timetree   --coalescent opt   --date-confidence   --date-inference marginal   --clock-filter-iqd 4
+```
+augur refine   --tree results/tree_raw.nwk   --alignment results/aligned.fasta   --metadata data/metadata.tsv   --output-tree results/tree.nwk   --output-node-data results/branch_lengths.json   --timetree   --coalescent opt   --date-confidence   --date-inference marginal   --clock-filter-iqd 4
 ```
 ### Reconsturir características ancestrales
 
