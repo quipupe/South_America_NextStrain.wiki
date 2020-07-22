@@ -15,6 +15,8 @@ Se debe crear tres columnas más después de  ``location`` para añadir ``countr
 
 Si jugamos con los filtros, veremos que hay información para 8 países. No para Paraguay ni Bolivia. Para el caso de las ciudades comenzamos a ver problemas en la data, por ejempo Sao Paulo y S£o Paulo. también hay problemas con ciudades con tilde, Ceará, Goiás, Maranhao. Finalmente hay Buenos Aires y Ciudad Autónoma de Buenos Aires. Es bueno tener esto presente por si tenemos algún error más adelante.
 
+También en la columna date definir el estilo de fecha como YYYY-MM-DD (Año-Mes-Día).
+
 El archivo ``tsv`` debe tener estos headers ``strain	accession	date	location	country	city	town	host	gender	age	status	passage	specimen	additional_info	lineage	clade
 ``
 
@@ -39,10 +41,29 @@ mkdir results
 La metadata y las secuencias van a ``data``, ``config`` debe tener el genoma de referencia ``coronavirus.gb`` y además se deben crear dos archivos. Los puedes encontrar en el link de arriba.
 ```
 #colors.tsv
-
+country	Argentina	#8C3ED1
+country	Brazil	#30A0F5
+country	Chile	#1EF361
+country	Colombia	#ECFE0C
+country	Ecuador	#FFAD65
+country	Peru	#C8331B
+country	Venezuela	#FD63B0
+country	Uruguay	#5EDFDB
 
 #lat_longs.tsv
+country	Argentina	-38.4161	-63.6167
+country	Brazil	-14.235	-51.9253
+country	Chile	-35.675147	-71.542969
+country	Colombia	4.5709	-74.297333
+country	Ecuador	-1.8312	-78.1834
+country	Peru	-9.189967	-75.015152
+country	Uruguay	-32.522779	-55.765835
+country	Venezuela	6.42375	-66.58973
+
 ``` 
+Estoy usando la paleta de colores rainbow
+https://www.schemecolor.com/actual-unicorn.php
+https://www.schemecolor.com/china-rainbow-mountains.php
 
 ### Filtrar las secuencias por país
 ```
@@ -56,3 +77,15 @@ augur align   --sequences results/filtered.fasta   --reference-sequence config/c
 ```
 augur tree   --alignment results/aligned.fasta   --output results/tree_raw.nwk   --nthreads 8 
 ```
+### Calibrar el árbol
+```augur refine   --tree results/tree_raw.nwk   --alignment results/aligned.fasta   --metadata data/metadata.tsv   --output-tree results/tree.nwk   --output-node-data results/branch_lengths.json   --timetree   --coalescent opt   --date-confidence   --date-inference marginal   --clock-filter-iqd 4
+```
+### Reconsturir características ancestrales
+
+### Reconstruir secuencias ancestrales
+
+### Traducir las secuencias a amino ácidos
+
+### Exportar usando Augur
+
+### Observar con Auspice
