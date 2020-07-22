@@ -18,9 +18,9 @@ Si jugamos con los filtros, veremos que hay información para 8 países. No para
 El archivo ``tsv`` debe tener estos headers ``strain	accession	date	location	country	city	town	host	gender	age	status	passage	specimen	additional_info	lineage	clade
 ``
 
-Luego, debemos usar la terminal para poder eliminar ciertas características de los nombres.
+Luego, debemos usar la terminal para poder eliminar ciertas características de los nombres. En particular borraremos información redundante como hCoV-19 y estandarizamos que los nombres de las secuencias coincidan en el fasta y en el tsv.
 ```
-#Elmiinar todo lo que se encuentre después de la barra pipe "|" en los nombres de las secuencias
+#Elminar todo lo que se encuentre después de la barra pipe "|" en los nombres de las secuencias
 cat gisaid_hcov-19_2020_07_22_02.fasta | sed -r 's/\|.*//g' > sequences.fasta 
 
 #Eliminar hCoV-19 de los nombres de las secuencias
@@ -29,6 +29,20 @@ sed -i 's/hCoV-19\///g' sequences.fasta
 #Modificar el tsv
 sed 's/hCoV-19\///g' gisaid_hcov-19_2020_07_22_02.tsv > metadata.tsv
 ```
+### Configurar directorio de entrada
+Se deben crear tres carpetas
+```
+mkdir config
+mkdir data
+mkdir results
+```
+La metadata y las secuencias van a ``data``, ``config`` debe tener el genoma de referencia ``coronavirus.gb`` y además se deben crear dos archivos. Los puedes encontrar en el link de arriba.
+```
+#colors.tsv
+
+
+#lat_longs.tsv
+``` 
 
 ### Filtrar las secuencias por país
 ```
