@@ -1,0 +1,23 @@
+Welcome to the South_America_NextStrain wiki!
+
+### Análisis de muestras de Sudamérica
+Obtener las muestras de GISAID, al 22 de julio son 1139.
+Se deben descargar dos archivos, las secuencias en formato ``fasta`` y la metadata en formato ``tsv``.
+Los archivos están aquí
+https://drive.google.com/drive/folders/1qo5HH6p9ysL0ffzl2j6bqJvNMhc78Gan?usp=sharing
+
+La metadata original tiene estos headers de las columnas 
+``Virus name	Accession ID	Collection date	Location	Host	Additional location information	Gender	Patient age	Patient status	Passage	Specimen	Additional host information	Lineage	Clade
+`` 
+
+Se debe crear tres columnas más después de  ``location`` para añadir ``country`` ``city`` y ``town`` (que correspondería a distrito, aunque esta información no está para todos).
+![image](https://user-images.githubusercontent.com/65085733/88181058-e8b6b180-cbf3-11ea-98a5-9d4a8dcac495.png)
+
+Si jugamos con los filtros, veremos que hay información para 8 paísees. No para Paraguay ni Bolivia. Para el caso de las ciudades comenzamos a ver problemas en la data, por ejempo Sao Paulo y S£o Paulo. también hay problemas con ciudades con tilde, Ceará, Goiás, Maranhao. Finalmente hay Buenos Aires y Ciudad Autónoma de Buenos Aires. Es bueno tener esto presente por si tenemos algún arror más adelante.
+
+
+
+
+
+
+
